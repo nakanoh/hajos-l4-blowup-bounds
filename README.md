@@ -76,16 +76,17 @@ The sharp lower bounds for the restricted family are the focus here.
 
 ## Audit boundary
 
-[Challenge.lean](Challenge.lean) is a standalone specification with only
-Mathlib imports. Two declarations in its `Specification` namespace state
-the lower-bound and attainment obligations as reference axioms. They are
-confined to the Challenge. [Solution.lean](Solution.lean) and its entire
-proof dependency graph import no part of the Challenge. They prove the
-obligations, including the path and coloring lemmas, without a literature
-hypothesis, custom axiom, admitted proof or native decision procedure.
-The two modules are built separately. The four public names and their
-types must agree in Comparator. The permitted proof dependencies are
-`propext`, `Quot.sound` and `Classical.choice`.
+[Challenge.lean](Challenge.lean) and [Solution.lean](Solution.lean) both
+import the shared [Theorems](Theorems.lean) library. They prove the four
+statements separately. Neither imports the other. The reference proofs
+use the simultaneous lower bounds to deduce the cases five and six,
+while the solution uses the constructive results through six directly.
+No unproved research theorem is a premise of either module.
+
+The comparator checks the public types and kernel acceptance. It does
+not give an independent interpretation of the shared graph definitions.
+The permitted proof dependencies are `propext`, `Quot.sound` and
+`Classical.choice`.
 
 The source is the supplied L4-Pilot-04 note, specifically Theorem B.
 The finite linkage argument and small-order reduction differ from the
@@ -108,6 +109,7 @@ lake --wfail build Challenge Solution Tiny
 lake env bash scripts/replay.sh
 python3 scripts/targets.py | lake env lean --stdin | tee axioms.log
 python3 scripts/targets.py axioms.log
+lake env python3 scripts/mutate.py
 ulimit -s 262144
 lake comparator
 ```
@@ -122,6 +124,7 @@ Theorem B as a whole. This is a limited search and does not establish
 priority. See [formalization.yaml](formalization.yaml) for related records.
 
 The supplied literature audit left five full-text comparisons **UNVERIFIED**.
+In particular, partial overlap with Thomassen (2005) remains possible.
 
 | Original source | Full text |
 | --- | --- |

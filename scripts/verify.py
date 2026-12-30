@@ -19,6 +19,7 @@ commit = "d3dbc6f0a6e87ee69238d653b045db30ca5a6c63"
 path = "FormalConjectures/Wikipedia/HajosConjecture.lean"
 src = doc["sources"][0]
 assert src["commit"] == commit and src["path"] == path
+assert src["blob"] == "e6c4b097f7549d0933ee1a706fc437afc1c3324b"
 assert src["id"] == "google-deepmind/formal-conjectures@" + commit
 assert src["location"] == f"https://github.com/google-deepmind/formal-conjectures/blob/{commit}/{path}"
 alias = "\u306a\u304b\u306e"
@@ -46,12 +47,7 @@ total = 0
 for f in modules:
     body = f.read_text()
     assert body.splitlines()[0] == "module", f
-    if f.name != "Challenge.lean":
-        assert not forbidden.search(body), f
-    else:
-        assert forbidden.findall(body) == ["axiom", "axiom"]
-        imports = re.findall(r"^(?:(?:public|meta) )*import\s+([^\n]+)", body, re.M)
-        assert imports and all(x.startswith("Mathlib.") for x in imports)
+    assert not forbidden.search(body), f
     lines = len(body.splitlines())
     total += lines
     assert lines <= 10000, f
@@ -59,7 +55,7 @@ for f in modules:
         assert lines <= 1000 and f.stat().st_size <= 100 * 1024
         print(f"CHALLENGE lines={lines} bytes={f.stat().st_size}")
 assert "allowNonModules" not in Path("lakefile.toml").read_text()
-print(f"LEAN modules={len(modules)} lines={total} solution_forbidden_tokens=0 specification_declarations=2 symlinks=0 missing_headers=0")
+print(f"LEAN modules={len(modules)} lines={total} all_forbidden_tokens=0 symlinks=0 missing_headers=0")
 leaks = re.compile(r"/(?:working[_]dir|work[s]pace|ho[m]e|ro[o]t|m[n]t/data|t[m]p|Users)/|"
                    r"@gma[i]l\.com|gh[pousr]_[a-zA-Z0-9]{25,}|github[_]pat_[a-zA-Z0-9_]{25,}|"
                    r"https?://[^\s/]*palomar[^\s]*/submi[st][^\s]*")

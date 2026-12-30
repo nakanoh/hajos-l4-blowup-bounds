@@ -26,6 +26,7 @@ sources:
     location: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/HajosConjecture.lean"
     commit: "d3dbc6f0a6e87ee69238d653b045db30ca5a6c63"
     path: "FormalConjectures/Wikipedia/HajosConjecture.lean"
+    blob: "e6c4b097f7549d0933ee1a706fc437afc1c3324b"
     relationship: "adapts"
     note: "The subdivision definitions are reproduced. The finite graphs in the implication are restricted to the indicated blowups."
     license: "Apache-2.0"
@@ -100,9 +101,8 @@ fidelity:
   divergences: >-
     Fibres of a vertex map encode the bags. Arc deletion replaces the
     note's flow argument. Critical subsets and a complement-degree bound
-    replace its small-base case analysis. The two obligations declared in
-    the independent Challenge specification have proofs in the Solution
-    development. No proof module imports Challenge.
+    replace its small-base case analysis. Challenge and Solution share the
+    proved Theorems library. Each gives proofs of all four declarations.
 review:
   status: "agent-reviewed"
   reviewers: []

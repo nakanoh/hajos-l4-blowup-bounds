@@ -63,6 +63,12 @@ jobs:
           set -euo pipefail
           python3 scripts/targets.py | lake env lean --stdin | tee "$RUNNER_TEMP/targets.log"
           python3 scripts/targets.py "$RUNNER_TEMP/targets.log"
+          python3 scripts/targets.py | sed 's/^import Solution$/import Challenge/' | lake env lean --stdin | tee "$RUNNER_TEMP/reference.log"
+          python3 scripts/targets.py "$RUNNER_TEMP/reference.log"
+          diff -u "$RUNNER_TEMP/targets.log" "$RUNNER_TEMP/reference.log"
+
+      - name: Reject changed thresholds and orders
+        run: lake env python3 scripts/mutate.py
 
       - name: Compare statements and recheck with Bubblewrap
         run: |

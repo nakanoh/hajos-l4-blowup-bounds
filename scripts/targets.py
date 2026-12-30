@@ -7,6 +7,7 @@ from pathlib import Path
 spec = json.loads(Path("comparator.json").read_text())
 targets = spec["theorem_names"]
 if len(sys.argv) == 1:
+    print("module")
     print("import Solution")
     for name in targets:
         print("#check", name)
@@ -16,5 +17,5 @@ else:
     found = re.findall(r"'([\w.]+)' depends on axioms:\s*\[([^\]]*)\]", output)
     assert [name for name, _ in found] == targets, found
     for name, entries in found:
-        assert set(a.strip() for a in entries.split(",")) <= set(spec["permitted_axioms"]), name
+        assert set(a.strip() for a in entries.split(",")) == set(spec["permitted_axioms"]), name
     print("AXIOM_SETS PASS count=" + str(len(found)))
