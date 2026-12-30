@@ -1,0 +1,70 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Load dedicated Bubblewrap AppArmor profile
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap apparmor-profiles apparmor-utils python3-yaml zstd
+          sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          bwrap --version
+          bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc -- /usr/bin/true
+
+      - name: Verify file hashes
+        run: |
+          sha256sum -c SHA256SUMS
+          diff -u <(git ls-files | grep -vx SHA256SUMS | LC_ALL=C sort) <(cut -c67- SHA256SUMS | LC_ALL=C sort)
+
+      - name: Validate metadata with yaml.safe_load and audit sources
+        run: /usr/bin/python3 scripts/verify.py
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          version=$(cut -d: -f2 lean-toolchain)
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl --fail --location --retry 4 "https://github.com/leanprover/lean4/releases/download/$version/lean-${version#v}-linux.tar.zst" |
+            tar --zstd -x -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        run: |
+          lean --version
+          mapfile -t mods < <(sed -n 's/^\(public \)\?import \(Mathlib\..*\)$/\2/p' *.lean | sort -u)
+          lake exe cache get "${mods[@]}"
+
+      - name: Build with warnings as errors
+        run: lake --wfail build Challenge Solution Tiny
+
+      - name: Replay each proof module with leanchecker
+        run: lake env bash scripts/replay.sh
+
+      - name: Print proof axioms
+        run: |
+          set -euo pipefail
+          python3 scripts/targets.py | lake env lean --stdin | tee "$RUNNER_TEMP/targets.log"
+          python3 scripts/targets.py "$RUNNER_TEMP/targets.log"
+
+      - name: Compare statements and recheck with Bubblewrap
+        run: |
+          ulimit -s 262144
+          lake comparator

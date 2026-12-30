@@ -1,0 +1,131 @@
+version: "v0.4"
+
+project:
+  name: "Sharp Hajós bounds for clique blowups with at least two vertices per bag"
+  description: >-
+    SELF-CONTAINED / EXPLICIT. In this class of finite graphs the Hajós
+    implication holds through six. The least counterexample parameters in the
+    product order are (7, 13), attained by Catlin's weighted pentagon.
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  license: "Apache-2.0"
+  repository: "https://github.com/nakanoh/hajos-l4-blowup-bounds"
+
+repository:
+  role: "substantive-development"
+  url: "https://github.com/nakanoh/hajos-l4-blowup-bounds"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C40", "05C83"]
+
+sources:
+  - title: "HajosConjecture.hajos_conjecture.variants.five_six"
+    type: "formalization"
+    id: "google-deepmind/formal-conjectures@d3dbc6f0a6e87ee69238d653b045db30ca5a6c63"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/HajosConjecture.lean"
+    commit: "d3dbc6f0a6e87ee69238d653b045db30ca5a6c63"
+    path: "FormalConjectures/Wikipedia/HajosConjecture.lean"
+    relationship: "adapts"
+    note: "The subdivision definitions are reproduced. The finite graphs in the implication are restricted to the indicated blowups."
+    license: "Apache-2.0"
+  - title: "L4-Pilot-04, Hajós, Theorem B"
+    type: "research note"
+    location: "FC-scout-l4-pilot04-hajos-20261230.zip, accepted/Hajos/small-k.md, sections 1 to 5"
+    id: "sha256:e5769e1c65040fd374e473598de46b40bc1ca4b597faa982d566e746cf9454bb"
+    relationship: "formalizes"
+    note: "The identifier hashes the note within the supplied archive."
+  - title: "Hajós' graph-coloring conjecture. Variations and counterexamples"
+    type: "article"
+    authors: ["Paul A. Catlin"]
+    id: "https://doi.org/10.1016/0095-8956(79)90062-5"
+    location: "Journal of Combinatorial Theory, Series B 26 (1979), 268-274"
+    relationship: "background"
+    note: "The known weighted pentagon is proved independently here. Original full text UNVERIFIED."
+  - title: "A generalization of Mader's theorem"
+    type: "article"
+    authors: ["A. A. Diwan"]
+    id: "https://www.cse.iitb.ac.in/~aad/postscript/mader.pdf"
+    relationship: "background"
+    note: "The clique induction is adapted from the supplied proof note."
+  - title: "Existenz gewisser Konfigurationen in n-gesättigten Graphen und in Graphen genügend großer Kantendichte"
+    authors: ["W. Mader"]
+    id: "https://doi.org/10.1007/BF01350130"
+    type: "article"
+    relationship: "background"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-29-000041"
+    relationship: "independent"
+    note: "The same 13-vertex counterexample was already formalized."
+  - id: "PALOMAR-2026-11-29-000050"
+    relationship: "independent"
+    note: "Dirac and the lower thresholds on all finite simple graphs."
+  - id: "PALOMAR-2026-11-29-000037"
+    relationship: "independent"
+    note: "Existence for each threshold at least seven."
+  - id: "PALOMAR-2026-11-28-000070"
+    relationship: "independent"
+    note: "A different pentagon with 15 vertices."
+
+status:
+  scope: >-
+    Finite simple bases and finite blowups. Every fibre contains two
+    distinct vertices, allowing unequal sizes. No unrestricted five- or
+    six-chromatic claim. Theorem A is outside this development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "HajosL4.five_six"
+    - declaration: "HajosL4.lower_bounds"
+    - declaration: "HajosL4.catlin_thirteen"
+    - declaration: "HajosL4.least_pair"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.36.0, Mathlib v4.36.0, Lake, leanchecker"
+      prompting_notes: "Formalize Theorem B, prove the auxiliary results, separate the finite witness from the universal lower bounds, and verify dependencies."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud Linux environment"
+  spend_usd: "not tracked"
+  notes: "The proof modules and checks were developed with AI assistance."
+
+fidelity:
+  divergences: >-
+    Fibres of a vertex map encode the bags. Arc deletion replaces the
+    note's flow argument. Critical subsets and a complement-degree bound
+    replace its small-base case analysis. The two obligations declared in
+    the independent Challenge specification have proofs in the Solution
+    development. No proof module imports Challenge.
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "No independent human review or Registry review is claimed."
+
+alignment:
+  namespace: "HajosL4"
+  statements:
+    - source: "Theorem B, sections 1 to 3. Thresholds five and six."
+      lean: "HajosL4.five_six"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem B, sections 3 and 4. Both lower bounds."
+      lean: "HajosL4.lower_bounds"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem B, section 5. Catlin's 13-vertex witness."
+      lean: "HajosL4.catlin_thirteen"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem B. Simultaneous least parameters in the product order."
+      lean: "HajosL4.least_pair"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "The Formal Conjectures authors and the Lean and Mathlib communities."

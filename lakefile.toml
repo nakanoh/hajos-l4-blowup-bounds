@@ -1,0 +1,89 @@
+name = "hajosbounds"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ArmJoin"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Catlin"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Color"
+
+[[lean_lib]]
+name = "Connect"
+
+[[lean_lib]]
+name = "Connector"
+
+[[lean_lib]]
+name = "Core"
+
+[[lean_lib]]
+name = "Expansion"
+
+[[lean_lib]]
+name = "FlowProof"
+
+[[lean_lib]]
+name = "Gadget"
+
+[[lean_lib]]
+name = "Lanes"
+
+[[lean_lib]]
+name = "Mader"
+
+[[lean_lib]]
+name = "Marked"
+
+[[lean_lib]]
+name = "Menger"
+
+[[lean_lib]]
+name = "Model"
+
+[[lean_lib]]
+name = "Realization"
+
+[[lean_lib]]
+name = "Routing"
+
+[[lean_lib]]
+name = "Six"
+
+[[lean_lib]]
+name = "Small"
+
+[[lean_lib]]
+name = "SmallCore"
+
+[[lean_lib]]
+name = "SmallCritical"
+
+[[lean_lib]]
+name = "SmallFive"
+
+[[lean_lib]]
+name = "SmallWheel"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Theorems"
+
+[[lean_lib]]
+name = "Tiny"

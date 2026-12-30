@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HajosL4.five_six",
+    "HajosL4.lower_bounds",
+    "HajosL4.catlin_thirteen",
+    "HajosL4.least_pair"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
